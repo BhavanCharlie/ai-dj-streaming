@@ -144,7 +144,7 @@ cd frontend && npm run dev
 
 ## 🎮 Demo Mode
 
-For hackathon demos, the system includes a simulation mode that generates realistic:
+The system includes a simulation mode that generates realistic:
 - Heart rate patterns (resting, exercise, stress)
 - Location transitions (home → gym → commute)
 - Listening behavior (skips, volume changes, engagement)
@@ -168,7 +168,7 @@ For hackathon demos, the system includes a simulation mode that generates realis
 | Time of Day | Morning/Evening | Energy appropriateness |
 | Location | Gym/Home/Commute | Activity-based selection |
 
-## 🏆 Hackathon Demo Tips
+## 🏆 Tips
 
 1. **Live Heart Rate**: Use a fitness tracker or simulate dramatic changes
 2. **Before/After**: Show playlist change when "starting workout"
