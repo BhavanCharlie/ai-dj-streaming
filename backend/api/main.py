@@ -50,6 +50,16 @@ class ConnectionManager:
 manager = ConnectionManager()
 
 
+# Shared state for user-controlled settings
+class UserState:
+    def __init__(self):
+        self.activity = "resting"
+        self.location = "home"
+        self.heart_rate_override = None
+
+user_state = UserState()
+
+
 # Background task for demo simulation
 async def demo_simulation():
     """Simulate data for demo purposes"""
@@ -62,13 +72,26 @@ async def demo_simulation():
     behavior = BehaviorProducer()
     location = LocationProducer()
     
+    # Track last mood to detect changes
+    last_primary_mood = None
+    playlist_initialized = False
+    
     while True:
         try:
+            # Use shared user state for activity (user-controlled)
+            biometric.current_activity = user_state.activity
+            
+            # Adjust biometric baseline based on user-selected activity
+            activity_hr = {
+                "resting": 68, "relaxed": 62, "walking": 85,
+                "workout": 140, "focused": 72, "stressed": 95
+            }
+            biometric.base_heart_rate = activity_hr.get(user_state.activity, 72)
+            
             # Generate signals
-            biometric.simulate_activity_transition()
             bio_signal = {
                 "metrics": biometric.simulate_heart_rate(),
-                "activity_detected": biometric.current_activity,
+                "activity_detected": user_state.activity,
             }
             mood_engine.add_biometric_signal(bio_signal)
             
@@ -78,18 +101,32 @@ async def demo_simulation():
                 for event in behavior_events:
                     mood_engine.add_behavior_signal({"event": event})
             
-            # Location (less frequent)
+            # Location (use shared user state)
             if datetime.utcnow().second % 5 == 0:
-                location.simulate_location_transition()
                 loc_signal = {
-                    "location": {"name": location.current_location},
+                    "location": {"name": user_state.location},
                     "time_context": {"time_of_day": location.get_time_of_day()},
                 }
                 mood_engine.add_location_signal(loc_signal)
             
-            # Infer mood and get recommendations
+            # Infer mood
             mood = mood_engine.infer_mood_sync()
-            playlist = music_recommender.update_playlist(mood)
+            
+            # Only update playlist if mood changed significantly OR first time
+            mood_changed = last_primary_mood != mood.primary_mood
+            if mood_changed or not playlist_initialized:
+                playlist = music_recommender.update_playlist(mood)
+                last_primary_mood = mood.primary_mood
+                playlist_initialized = True
+            else:
+                # Just get current state without regenerating
+                playlist = {
+                    "action": "stable",
+                    "mood": mood.to_dict(),
+                    "playlist": music_recommender.get_current_playlist(),
+                    "now_playing": music_recommender.get_current_track(),
+                    "is_playing": music_recommender.is_playing,
+                }
             
             # Broadcast to all connected clients
             await manager.broadcast({
@@ -103,6 +140,7 @@ async def demo_simulation():
                 "mood": mood.to_dict(),
                 "playlist": playlist,
                 "current_track": playlist.get("now_playing"),
+                "is_playing": music_recommender.is_playing,
             })
             
             await asyncio.sleep(1)
@@ -226,22 +264,24 @@ async def submit_biometric(data: BiometricInput):
 @app.post("/activity")
 async def set_activity(data: ActivityInput):
     """Manually set activity (for demo control)"""
-    # Update biometric producer activity
+    # Update shared user state
+    user_state.activity = data.activity
+    
+    # Activity-specific heart rate and HRV
+    activity_settings = {
+        "resting": (65, 70),
+        "relaxed": (60, 80),
+        "walking": (85, 55),
+        "workout": (140, 30),
+        "focused": (72, 60),
+        "stressed": (95, 25),
+    }
+    hr, hrv = activity_settings.get(data.activity, (72, 50))
+    
     signal = {
-        "metrics": {"heart_rate": 72, "hrv_ms": 50},
+        "metrics": {"heart_rate": hr, "hrv_ms": hrv},
         "activity_detected": data.activity,
     }
-    
-    # Adjust heart rate based on activity
-    if data.activity == "workout":
-        signal["metrics"]["heart_rate"] = 140
-        signal["metrics"]["hrv_ms"] = 30
-    elif data.activity == "resting":
-        signal["metrics"]["heart_rate"] = 65
-        signal["metrics"]["hrv_ms"] = 70
-    elif data.activity == "stressed":
-        signal["metrics"]["heart_rate"] = 95
-        signal["metrics"]["hrv_ms"] = 25
     
     mood_engine.add_biometric_signal(signal)
     mood = mood_engine.infer_mood_sync()
@@ -250,8 +290,11 @@ async def set_activity(data: ActivityInput):
     await manager.broadcast({
         "type": "activity_change",
         "activity": data.activity,
+        "biometrics": {"heart_rate": hr, "hrv": hrv, "activity": data.activity},
         "mood": mood.to_dict(),
         "playlist": playlist,
+        "current_track": playlist.get("now_playing"),
+        "is_playing": music_recommender.is_playing,
     })
     
     return {"status": "activity_set", "activity": data.activity, "mood": mood.to_dict()}
@@ -260,6 +303,9 @@ async def set_activity(data: ActivityInput):
 @app.post("/location")
 async def set_location(data: LocationInput):
     """Manually set location (for demo control)"""
+    # Update shared user state
+    user_state.location = data.location
+    
     signal = {
         "location": {"name": data.location},
         "time_context": {"time_of_day": "afternoon"},
@@ -274,9 +320,110 @@ async def set_location(data: LocationInput):
         "location": data.location,
         "mood": mood.to_dict(),
         "playlist": playlist,
+        "current_track": playlist.get("now_playing"),
+        "is_playing": music_recommender.is_playing,
     })
     
-    return {"status": "location_set", "location": data.location}
+    return {"status": "location_set", "location": data.location, "mood": mood.to_dict()}
+
+
+# === Playback Control Endpoints ===
+
+@app.post("/playback/play")
+async def play():
+    """Resume playback"""
+    is_playing = music_recommender.toggle_play() if not music_recommender.is_playing else True
+    music_recommender.is_playing = True
+    
+    await manager.broadcast({
+        "type": "playback_state",
+        "is_playing": True,
+        "current_track": music_recommender.get_current_track(),
+    })
+    
+    return {"status": "playing", "is_playing": True}
+
+
+@app.post("/playback/pause")
+async def pause():
+    """Pause playback"""
+    music_recommender.is_playing = False
+    
+    await manager.broadcast({
+        "type": "playback_state",
+        "is_playing": False,
+        "current_track": music_recommender.get_current_track(),
+    })
+    
+    return {"status": "paused", "is_playing": False}
+
+
+@app.post("/playback/next")
+async def next_track():
+    """Skip to next track"""
+    track = music_recommender.next_track()
+    
+    await manager.broadcast({
+        "type": "track_change",
+        "current_track": track,
+        "playlist": music_recommender.get_current_playlist(),
+        "is_playing": music_recommender.is_playing,
+    })
+    
+    return {"status": "next", "current_track": track}
+
+
+@app.post("/playback/previous")
+async def previous_track():
+    """Go to previous track"""
+    track = music_recommender.previous_track()
+    
+    await manager.broadcast({
+        "type": "track_change",
+        "current_track": track,
+        "playlist": music_recommender.get_current_playlist(),
+        "is_playing": music_recommender.is_playing,
+    })
+    
+    return {"status": "previous", "current_track": track}
+
+
+@app.get("/playback/state")
+async def get_playback_state():
+    """Get current playback state"""
+    return music_recommender.get_playback_state()
+
+
+class TrackFeedback(BaseModel):
+    track_id: str
+    action: str  # "like" or "dislike"
+
+
+@app.post("/track/feedback")
+async def track_feedback(data: TrackFeedback):
+    """Submit feedback on a track (like/dislike)"""
+    if data.action == "like":
+        result = music_recommender.like_track(data.track_id)
+        action_taken = "liked"
+    elif data.action == "dislike":
+        result = music_recommender.dislike_track(data.track_id)
+        action_taken = "disliked"
+        # Auto-skip disliked track if currently playing
+        current = music_recommender.get_current_track()
+        if current and current["id"] == data.track_id:
+            music_recommender.next_track()
+    else:
+        raise HTTPException(status_code=400, detail="Invalid action. Use 'like' or 'dislike'")
+    
+    await manager.broadcast({
+        "type": "feedback",
+        "track_id": data.track_id,
+        "action": action_taken,
+        "current_track": music_recommender.get_current_track(),
+        "playlist": music_recommender.get_current_playlist(),
+    })
+    
+    return {"status": action_taken, "track_id": data.track_id}
 
 
 # WebSocket endpoint
@@ -327,7 +474,7 @@ async def websocket_endpoint(websocket: WebSocket):
 
 if __name__ == "__main__":
     uvicorn.run(
-        "main:app",
+        "api.main:app",
         host=app_config.api_host,
         port=app_config.api_port,
         reload=app_config.debug,
