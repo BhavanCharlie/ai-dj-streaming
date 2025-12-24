@@ -2,10 +2,27 @@
 Configuration settings for AI DJ Streaming Application
 """
 import os
+from pathlib import Path
 from dataclasses import dataclass
 from dotenv import load_dotenv
 
-load_dotenv()
+# Try multiple locations for .env file
+project_root = Path(__file__).parent.parent
+env_locations = [
+    project_root / ".env",
+    project_root / ".env.example",
+    Path.cwd() / ".env",
+    Path.cwd().parent / ".env",
+    Path.cwd().parent / ".env.example",
+]
+
+for env_path in env_locations:
+    if env_path.exists():
+        load_dotenv(env_path)
+        print(f"📁 Loaded config from: {env_path}")
+        break
+else:
+    load_dotenv()  # Try default location
 
 
 @dataclass

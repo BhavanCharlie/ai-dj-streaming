@@ -6,63 +6,73 @@ interface Props {
 }
 
 const activities = [
-  { id: 'resting', emoji: '🛋️', label: 'Resting', color: 'from-blue-400 to-cyan-500' },
-  { id: 'walking', emoji: '🚶', label: 'Walking', color: 'from-green-400 to-emerald-500' },
-  { id: 'workout', emoji: '💪', label: 'Workout', color: 'from-orange-400 to-red-500' },
-  { id: 'focused', emoji: '🎯', label: 'Focus', color: 'from-purple-400 to-indigo-500' },
-  { id: 'stressed', emoji: '😰', label: 'Stressed', color: 'from-red-400 to-pink-500' },
-  { id: 'relaxed', emoji: '🧘', label: 'Relaxed', color: 'from-teal-400 to-cyan-500' },
+  { id: 'resting', emoji: '🛋️', label: 'Resting', gradient: 'from-cyan-500/20 to-blue-600/20', activeGradient: 'from-cyan-500 to-blue-600', ring: 'ring-cyan-500/50' },
+  { id: 'walking', emoji: '🚶', label: 'Walking', gradient: 'from-green-500/20 to-emerald-600/20', activeGradient: 'from-green-500 to-emerald-600', ring: 'ring-green-500/50' },
+  { id: 'workout', emoji: '💪', label: 'Workout', gradient: 'from-ember/20 to-rose/20', activeGradient: 'from-ember to-rose', ring: 'ring-ember/50' },
+  { id: 'focused', emoji: '🎯', label: 'Focus', gradient: 'from-violet/20 to-indigo-600/20', activeGradient: 'from-violet to-indigo-600', ring: 'ring-violet/50' },
+  { id: 'stressed', emoji: '😰', label: 'Stressed', gradient: 'from-rose/20 to-red-600/20', activeGradient: 'from-rose to-red-600', ring: 'ring-rose/50' },
+  { id: 'relaxed', emoji: '🧘', label: 'Relaxed', gradient: 'from-teal-500/20 to-cyan-600/20', activeGradient: 'from-teal-500 to-cyan-600', ring: 'ring-teal-500/50' },
 ];
 
 export default function ActivityControl({ currentActivity, onActivityChange }: Props) {
   return (
-    <div className="glass rounded-2xl p-6 gradient-border">
-      <h3 className="font-display text-lg font-semibold text-white mb-4">
-        Simulate Activity
-      </h3>
-      <p className="text-xs text-gray-500 mb-4">
-        Click to simulate different activities and see how the music adapts
-      </p>
+    <div className="glass rounded-3xl p-6 gradient-border">
+      <div className="flex items-center justify-between mb-4">
+        <h3 className="font-display text-lg font-semibold text-white">
+          Activity
+        </h3>
+        <span className="text-xs text-white/30 uppercase tracking-wide">Live</span>
+      </div>
       
       <div className="grid grid-cols-2 gap-3">
-        {activities.map((activity) => {
+        {activities.map((activity, index) => {
           const isActive = currentActivity === activity.id;
           
           return (
             <motion.button
               key={activity.id}
               onClick={() => onActivityChange(activity.id)}
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: index * 0.05 }}
+              whileHover={{ scale: 1.03, y: -2 }}
+              whileTap={{ scale: 0.97 }}
               className={`
-                relative p-4 rounded-xl text-center transition-all duration-300
+                relative p-4 rounded-2xl text-center transition-all duration-300 overflow-hidden
                 ${isActive 
-                  ? `bg-gradient-to-br ${activity.color} shadow-lg` 
-                  : 'bg-white/5 hover:bg-white/10 border border-white/10'
+                  ? `bg-gradient-to-br ${activity.activeGradient} shadow-depth-lg ring-2 ${activity.ring}` 
+                  : `bg-gradient-to-br ${activity.gradient} hover:bg-white/10`
                 }
               `}
             >
+              {/* Active glow effect */}
               {isActive && (
                 <motion.div
-                  layoutId="activeIndicator"
-                  className="absolute inset-0 rounded-xl bg-white/20"
-                  initial={false}
-                  transition={{ type: "spring", stiffness: 300, damping: 30 }}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  className="absolute inset-0 bg-white/10"
                 />
               )}
               
               <div className="relative z-10">
-                <span className="text-2xl mb-2 block">{activity.emoji}</span>
-                <span className={`text-sm font-medium ${isActive ? 'text-white' : 'text-gray-400'}`}>
+                <motion.span 
+                  className="text-3xl block mb-2"
+                  animate={isActive ? { scale: [1, 1.1, 1] } : {}}
+                  transition={{ duration: 1, repeat: Infinity }}
+                >
+                  {activity.emoji}
+                </motion.span>
+                <span className={`text-sm font-display font-medium ${isActive ? 'text-white' : 'text-white/60'}`}>
                   {activity.label}
                 </span>
               </div>
               
+              {/* Active indicator dot */}
               {isActive && (
                 <motion.div
                   initial={{ scale: 0 }}
                   animate={{ scale: 1 }}
-                  className="absolute top-2 right-2 w-2 h-2 bg-white rounded-full"
+                  className="absolute top-3 right-3 w-2 h-2 bg-white rounded-full shadow-lg"
                 />
               )}
             </motion.button>
@@ -70,30 +80,28 @@ export default function ActivityControl({ currentActivity, onActivityChange }: P
         })}
       </div>
       
-      {/* Quick presets */}
-      <div className="mt-4 pt-4 border-t border-white/10">
-        <div className="text-xs text-gray-500 mb-2">Quick Scenarios</div>
-        <div className="flex gap-2">
-          <button
-            onClick={() => {
-              onActivityChange('workout');
-              // Could trigger a sequence of changes
-            }}
-            className="flex-1 py-2 px-3 text-xs rounded-lg bg-gradient-to-r from-orange-500/20 to-red-500/20 text-orange-400 hover:from-orange-500/30 hover:to-red-500/30 transition-colors"
+      {/* Quick Scenarios */}
+      <div className="mt-5 pt-4 border-t border-white/10">
+        <div className="text-xs text-white/30 uppercase tracking-wide mb-3">Quick Scenarios</div>
+        <div className="grid grid-cols-2 gap-2">
+          <motion.button
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            onClick={() => onActivityChange('workout')}
+            className="py-3 px-4 rounded-xl bg-gradient-to-r from-ember/15 to-rose/15 border border-ember/20 text-ember font-medium text-sm hover:from-ember/25 hover:to-rose/25 transition-all"
           >
-            🏃 Start Gym Session
-          </button>
-          <button
-            onClick={() => {
-              onActivityChange('relaxed');
-            }}
-            className="flex-1 py-2 px-3 text-xs rounded-lg bg-gradient-to-r from-cyan-500/20 to-blue-500/20 text-cyan-400 hover:from-cyan-500/30 hover:to-blue-500/30 transition-colors"
+            🏃 Gym Session
+          </motion.button>
+          <motion.button
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            onClick={() => onActivityChange('relaxed')}
+            className="py-3 px-4 rounded-xl bg-gradient-to-r from-cyan-500/15 to-blue-500/15 border border-cyan-500/20 text-info font-medium text-sm hover:from-cyan-500/25 hover:to-blue-500/25 transition-all"
           >
             🌙 Wind Down
-          </button>
+          </motion.button>
         </div>
       </div>
     </div>
   );
 }
-
