@@ -56,6 +56,32 @@ class UserState:
         self.activity = "resting"
         self.location = "home"
         self.heart_rate_override = None
+        self.mood_override = None  # User-selected mood
+        self.mood_override_until = None  # Timestamp when override expires
+    
+    def set_mood_override(self, mood: str, duration_seconds: int = 60):
+        """Set a mood override that lasts for the specified duration"""
+        import time
+        self.mood_override = mood
+        self.mood_override_until = time.time() + duration_seconds
+        print(f"🎭 Mood override set to: {mood} for {duration_seconds}s")
+    
+    def get_mood_override(self):
+        """Get the current mood override, or None if expired"""
+        import time
+        if self.mood_override and self.mood_override_until:
+            if time.time() < self.mood_override_until:
+                return self.mood_override
+            else:
+                # Override expired
+                self.mood_override = None
+                self.mood_override_until = None
+        return None
+    
+    def clear_mood_override(self):
+        """Clear the mood override"""
+        self.mood_override = None
+        self.mood_override_until = None
 
 user_state = UserState()
 
@@ -82,11 +108,19 @@ async def demo_simulation():
             biometric.current_activity = user_state.activity
             
             # Adjust biometric baseline based on user-selected activity
+            # Values are in the middle of each activity's realistic HR range
             activity_hr = {
-                "resting": 68, "relaxed": 62, "walking": 85,
-                "workout": 140, "focused": 72, "stressed": 95
+                "resting": 68,      # 60-75 bpm range
+                "relaxed": 62,      # 55-70 bpm range  
+                "walking": 92,      # 85-100 bpm range (middle = ~92)
+                "workout": 140,     # 120-160 bpm range
+                "focused": 78,      # 70-85 bpm range
+                "stressed": 100,    # 85-110 bpm range
             }
             biometric.base_heart_rate = activity_hr.get(user_state.activity, 72)
+            
+            # Also update the activity detection
+            biometric.set_activity(user_state.activity)
             
             # Generate signals
             bio_signal = {
@@ -109,8 +143,18 @@ async def demo_simulation():
                 }
                 mood_engine.add_location_signal(loc_signal)
             
-            # Infer mood
-            mood = mood_engine.infer_mood_sync()
+            # Check if user has an active mood override
+            mood_override = user_state.get_mood_override()
+            
+            if mood_override:
+                # Use the user's selected mood instead of inferring
+                mood = mood_engine.get_current_mood()
+                if not mood or mood.primary_mood != mood_override:
+                    # Get the overridden mood from the engine (it was set via /mood endpoint)
+                    mood = mood_engine.get_current_mood()
+            else:
+                # Infer mood from biometrics as usual
+                mood = mood_engine.infer_mood_sync()
             
             # Only update playlist if mood changed significantly OR first time
             mood_changed = last_primary_mood != mood.primary_mood
@@ -198,6 +242,10 @@ class ActivityInput(BaseModel):
 
 class LocationInput(BaseModel):
     location: str
+
+
+class MoodInput(BaseModel):
+    mood: str
 
 
 # REST API Endpoints
@@ -325,6 +373,54 @@ async def set_location(data: LocationInput):
     })
     
     return {"status": "location_set", "location": data.location, "mood": mood.to_dict()}
+
+
+@app.post("/mood")
+async def set_mood(data: MoodInput):
+    """Manually override the current mood"""
+    # Map mood names to energy/valence levels for playlist generation
+    mood_settings = {
+        "energetic": {"energy": 0.9, "valence": 0.8, "arousal": 0.9, "bpm_range": (120, 150)},
+        "happy": {"energy": 0.75, "valence": 0.9, "arousal": 0.7, "bpm_range": (100, 130)},
+        "calm": {"energy": 0.3, "valence": 0.6, "arousal": 0.3, "bpm_range": (60, 90)},
+        "focused": {"energy": 0.5, "valence": 0.5, "arousal": 0.6, "bpm_range": (80, 110)},
+        "romantic": {"energy": 0.4, "valence": 0.7, "arousal": 0.5, "bpm_range": (70, 100)},
+        "nostalgic": {"energy": 0.4, "valence": 0.6, "arousal": 0.4, "bpm_range": (70, 100)},
+        "relaxed": {"energy": 0.25, "valence": 0.7, "arousal": 0.2, "bpm_range": (60, 80)},
+        "stressed": {"energy": 0.7, "valence": 0.3, "arousal": 0.8, "bpm_range": (90, 120)},
+    }
+    
+    settings = mood_settings.get(data.mood, mood_settings["calm"])
+    
+    # Create a mood state object
+    mood = MoodState(
+        primary_mood=data.mood,
+        energy_level=settings["energy"],
+        valence=settings["valence"],
+        arousal=settings["arousal"],
+        confidence=1.0,  # User explicitly selected
+        reasoning=f"User selected {data.mood} mood",
+        recommended_bpm_range=settings["bpm_range"],
+    )
+    
+    # Set the mood override in user state (lasts 2 minutes)
+    user_state.set_mood_override(data.mood, duration_seconds=120)
+    
+    # Update the mood engine's current mood
+    mood_engine.set_current_mood(mood)
+    
+    # Generate new playlist for this mood
+    playlist = music_recommender.update_playlist(mood)
+    
+    await manager.broadcast({
+        "type": "mood_override",
+        "mood": mood.to_dict(),
+        "playlist": playlist,
+        "current_track": playlist.get("now_playing"),
+        "is_playing": music_recommender.is_playing,
+    })
+    
+    return {"status": "mood_set", "mood": mood.to_dict()}
 
 
 # === Playback Control Endpoints ===

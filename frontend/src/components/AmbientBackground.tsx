@@ -17,10 +17,11 @@ interface Props {
 }
 
 const colors = [
-  'rgba(255, 107, 53, 0.6)',   // ember
-  'rgba(255, 20, 147, 0.5)',   // rose
-  'rgba(139, 92, 246, 0.5)',   // violet
-  'rgba(247, 147, 30, 0.4)',   // coral
+  'rgba(255, 107, 53, 0.25)',   // ember - lighter for white theme
+  'rgba(233, 30, 140, 0.2)',    // rose
+  'rgba(124, 58, 237, 0.22)',   // violet
+  'rgba(247, 147, 30, 0.18)',   // coral
+  'rgba(6, 182, 212, 0.15)',    // cyan
 ];
 
 export default function AmbientBackground({ isPlaying = false, energy = 0.5 }: Props) {
@@ -122,7 +123,7 @@ export default function AmbientBackground({ isPlaying = false, energy = 0.5 }: P
       });
 
       // Draw connections between nearby particles
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.02)';
+      ctx.strokeStyle = 'rgba(124, 58, 237, 0.03)';
       ctx.lineWidth = 1;
       for (let i = 0; i < particlesRef.current.length; i++) {
         for (let j = i + 1; j < particlesRef.current.length; j++) {
@@ -168,10 +169,10 @@ export default function AmbientBackground({ isPlaying = false, energy = 0.5 }: P
       
       {/* Animated gradient orbs */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
-        {/* White spill at top */}
+        {/* Soft purple glow at top */}
         <motion.div
           animate={{
-            opacity: [0.08, 0.15, 0.08],
+            opacity: [0.15, 0.25, 0.15],
             scale: [1, 1.1, 1],
           }}
           transition={{
@@ -181,16 +182,16 @@ export default function AmbientBackground({ isPlaying = false, energy = 0.5 }: P
           }}
           className="absolute -top-1/4 left-1/4 w-1/2 h-1/2 rounded-full"
           style={{
-            background: 'radial-gradient(circle, rgba(255, 255, 255, 0.25) 0%, transparent 60%)',
+            background: 'radial-gradient(circle, rgba(124, 58, 237, 0.15) 0%, transparent 60%)',
             filter: 'blur(80px)',
           }}
         />
         
-        {/* White spill center-right */}
+        {/* Soft orange glow center-right */}
         <motion.div
           animate={{
             x: [0, 50, 0],
-            opacity: [0.05, 0.12, 0.05],
+            opacity: [0.1, 0.2, 0.1],
           }}
           transition={{
             duration: 12,
@@ -199,7 +200,7 @@ export default function AmbientBackground({ isPlaying = false, energy = 0.5 }: P
           }}
           className="absolute top-1/3 right-0 w-1/3 h-1/2 rounded-full"
           style={{
-            background: 'radial-gradient(circle, rgba(255, 255, 255, 0.2) 0%, transparent 70%)',
+            background: 'radial-gradient(circle, rgba(255, 107, 53, 0.12) 0%, transparent 70%)',
             filter: 'blur(100px)',
           }}
         />
@@ -218,7 +219,7 @@ export default function AmbientBackground({ isPlaying = false, energy = 0.5 }: P
           }}
           className="absolute -top-1/4 -left-1/4 w-1/2 h-1/2 rounded-full"
           style={{
-            background: 'radial-gradient(circle, rgba(255, 107, 53, 0.15) 0%, transparent 70%)',
+            background: 'radial-gradient(circle, rgba(255, 107, 53, 0.08) 0%, transparent 70%)',
             filter: 'blur(60px)',
           }}
         />
@@ -237,7 +238,7 @@ export default function AmbientBackground({ isPlaying = false, energy = 0.5 }: P
           }}
           className="absolute -bottom-1/4 -right-1/4 w-1/2 h-1/2 rounded-full"
           style={{
-            background: 'radial-gradient(circle, rgba(139, 92, 246, 0.15) 0%, transparent 70%)',
+            background: 'radial-gradient(circle, rgba(124, 58, 237, 0.08) 0%, transparent 70%)',
             filter: 'blur(60px)',
           }}
         />
@@ -255,15 +256,15 @@ export default function AmbientBackground({ isPlaying = false, energy = 0.5 }: P
           }}
           className="absolute top-1/3 left-1/2 w-1/3 h-1/3 rounded-full"
           style={{
-            background: 'radial-gradient(circle, rgba(255, 20, 147, 0.1) 0%, transparent 70%)',
+            background: 'radial-gradient(circle, rgba(233, 30, 140, 0.06) 0%, transparent 70%)',
             filter: 'blur(80px)',
           }}
         />
         
-        {/* White highlight spill bottom-left */}
+        {/* Cyan highlight bottom-left */}
         <motion.div
           animate={{
-            opacity: [0.03, 0.08, 0.03],
+            opacity: [0.05, 0.1, 0.05],
             y: [0, -30, 0],
           }}
           transition={{
@@ -273,7 +274,7 @@ export default function AmbientBackground({ isPlaying = false, energy = 0.5 }: P
           }}
           className="absolute bottom-0 left-1/4 w-2/3 h-1/3 rounded-full"
           style={{
-            background: 'radial-gradient(ellipse at center, rgba(255, 255, 255, 0.15) 0%, transparent 60%)',
+            background: 'radial-gradient(ellipse at center, rgba(6, 182, 212, 0.1) 0%, transparent 60%)',
             filter: 'blur(60px)',
           }}
         />

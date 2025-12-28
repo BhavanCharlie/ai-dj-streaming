@@ -10,7 +10,7 @@ export default function Playlist({ tracks, currentTrackId }: Props) {
   return (
     <div className="glass rounded-3xl p-6 gradient-border h-full flex flex-col">
       <div className="flex items-center justify-between mb-5">
-        <h3 className="font-display text-lg font-semibold text-white">Up Next</h3>
+        <h3 className="font-display text-lg font-semibold text-gray-900">Up Next</h3>
         <span className="chip chip-neutral">
           {tracks.length} tracks
         </span>
@@ -31,8 +31,8 @@ export default function Playlist({ tracks, currentTrackId }: Props) {
               >
                 🎶
               </motion.div>
-              <p className="text-white/30">No tracks in queue</p>
-              <p className="text-white/20 text-sm mt-1">Select an activity to begin</p>
+              <p className="text-gray-400">No tracks in queue</p>
+              <p className="text-gray-300 text-sm mt-1">Select an activity to begin</p>
             </motion.div>
           ) : (
             tracks.map((track, index) => {
@@ -49,8 +49,8 @@ export default function Playlist({ tracks, currentTrackId }: Props) {
                   className={`
                     group relative flex items-center gap-3 p-3 rounded-xl transition-all duration-300 cursor-pointer
                     ${isPlaying 
-                      ? 'bg-gradient-to-r from-ember/20 to-rose/20 border border-ember/30' 
-                      : 'bg-white/5 hover:bg-white/10 border border-transparent'
+                      ? 'bg-orange-50 border border-orange-200' 
+                      : 'bg-gray-50 hover:bg-gray-100 border border-gray-100'
                     }
                   `}
                 >
@@ -97,18 +97,18 @@ export default function Playlist({ tracks, currentTrackId }: Props) {
                   {/* Track info */}
                   <div className="flex-1 min-w-0">
                     <h4 className={`font-medium truncate text-sm ${
-                      isPlaying ? 'text-ember' : 'text-white'
+                      isPlaying ? 'text-ember' : 'text-gray-800'
                     }`}>
                       {track.name}
                     </h4>
-                    <p className="text-xs text-white/40 truncate">{track.artist}</p>
+                    <p className="text-xs text-gray-500 truncate">{track.artist}</p>
                     
                     {/* Mini stats */}
                     <div className="flex items-center gap-2 mt-1.5">
-                      <span className="text-[10px] px-1.5 py-0.5 rounded bg-white/10 text-white/50">
+                      <span className="text-[10px] px-1.5 py-0.5 rounded bg-gray-200 text-gray-600">
                         {track.bpm}
                       </span>
-                      <span className="text-[10px] px-1.5 py-0.5 rounded bg-ember/20 text-ember/70">
+                      <span className="text-[10px] px-1.5 py-0.5 rounded bg-orange-100 text-orange-600">
                         ⚡{(track.energy * 100).toFixed(0)}%
                       </span>
                     </div>
@@ -132,15 +132,15 @@ export default function Playlist({ tracks, currentTrackId }: Props) {
       
       {/* Genre Distribution */}
       {tracks.length > 0 && (
-        <div className="mt-4 pt-4 border-t border-white/10">
-          <div className="text-xs text-white/30 uppercase tracking-wide mb-2">Genre Mix</div>
+        <div className="mt-4 pt-4 border-t border-gray-200">
+          <div className="text-xs text-gray-400 uppercase tracking-wide mb-2">Genre Mix</div>
           <div className="flex flex-wrap gap-1.5">
             {getGenreDistribution(tracks).map(({ genre, count }) => (
               <span 
                 key={genre}
-                className="text-xs px-2 py-1 rounded-lg bg-gradient-to-r from-violet/10 to-rose/10 text-white/60 border border-white/5"
+                className="text-xs px-2 py-1 rounded-lg bg-gray-100 text-gray-600 border border-gray-200"
               >
-                {genre} <span className="text-ember">({count})</span>
+                {genre} <span className="text-ember font-medium">({count})</span>
               </span>
             ))}
           </div>

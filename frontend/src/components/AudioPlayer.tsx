@@ -184,7 +184,7 @@ export default function AudioPlayer({
     return (
       <div className="glass rounded-3xl p-6 gradient-border">
         <div className="flex items-center justify-center h-20">
-          <p className="text-white/30 font-display">No track loaded</p>
+          <p className="text-gray-400 font-display">No track loaded</p>
         </div>
       </div>
     );
@@ -234,10 +234,10 @@ export default function AudioPlayer({
           </motion.div>
           
           <div className="flex-1 min-w-0">
-            <h4 className="font-display font-semibold text-white truncate">
+            <h4 className="font-display font-semibold text-gray-900 truncate">
               {track.name}
             </h4>
-            <p className="text-sm text-white/50 truncate">
+            <p className="text-sm text-gray-500 truncate">
               {track.artist}
             </p>
             {!hasPreview && (
@@ -258,7 +258,7 @@ export default function AudioPlayer({
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.9 }}
               onClick={handleDislike}
-              className="p-2.5 rounded-full bg-white/5 hover:bg-danger/20 text-white/40 hover:text-danger transition-all"
+              className="p-2.5 rounded-full bg-gray-100 hover:bg-red-100 text-gray-400 hover:text-red-500 transition-all"
             >
               <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M7.5 15h2.25m8.024-9.75c.011.05.028.1.052.148.591 1.2.924 2.55.924 3.977a8.96 8.96 0 01-.999 4.125m.023-8.25c-.076-.365.183-.75.575-.75h.908c.889 0 1.713.518 1.972 1.368.339 1.11.521 2.287.521 3.507 0 1.553-.295 3.036-.831 4.398C20.613 14.547 19.833 15 19 15h-1.053c-.472 0-.745-.556-.5-.96a8.95 8.95 0 00.303-.54m.023-8.25H16.48a4.5 4.5 0 01-1.423-.23l-3.114-1.04a4.5 4.5 0 00-1.423-.23H6.504c-.618 0-1.217.247-1.605.729A11.95 11.95 0 002.25 12c0 .434.023.863.068 1.285C2.427 14.306 3.346 15 4.372 15h3.126c.618 0 .991.724.725 1.282A7.471 7.471 0 007.5 19.5a2.25 2.25 0 002.25 2.25.75.75 0 00.75-.75v-.633c0-.573.11-1.14.322-1.672.304-.76.93-1.33 1.653-1.715a9.04 9.04 0 002.86-2.4c.498-.634 1.226-1.08 2.032-1.08h.384" />
@@ -271,8 +271,8 @@ export default function AudioPlayer({
               onClick={handleLike}
               className={`p-2.5 rounded-full transition-all ${
                 isLiked 
-                  ? 'bg-success/20 text-success' 
-                  : 'bg-white/5 hover:bg-success/20 text-white/40 hover:text-success'
+                  ? 'bg-green-100 text-green-600' 
+                  : 'bg-gray-100 hover:bg-green-100 text-gray-400 hover:text-green-600'
               }`}
             >
               <svg className="w-5 h-5" fill={isLiked ? "currentColor" : "none"} viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -300,7 +300,7 @@ export default function AudioPlayer({
               className="absolute inset-0 w-full opacity-0 cursor-pointer disabled:cursor-not-allowed"
             />
           </div>
-          <div className="flex justify-between text-xs text-white/40 mt-2 font-mono">
+          <div className="flex justify-between text-xs text-gray-400 mt-2 font-mono">
             <span>{formatTime(currentTime)}</span>
             <span>{formatTime(duration || 30)}</span>
           </div>
@@ -314,7 +314,7 @@ export default function AudioPlayer({
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.9 }}
               onClick={() => setShowVolume(!showVolume)}
-              className="p-3 rounded-full bg-white/5 hover:bg-white/10 text-white/50 hover:text-white transition-all"
+              className="p-3 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-500 hover:text-gray-700 transition-all"
             >
               {volume === 0 ? (
                 <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -333,7 +333,7 @@ export default function AudioPlayer({
                   initial={{ opacity: 0, y: 10, scale: 0.95 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 10, scale: 0.95 }}
-                  className="absolute bottom-full left-1/2 -translate-x-1/2 mb-3 p-3 bg-charcoal rounded-xl border border-white/10 shadow-depth-lg"
+                  className="absolute bottom-full left-1/2 -translate-x-1/2 mb-3 p-3 bg-white rounded-xl border border-gray-200 shadow-lg"
                 >
                   <input
                     type="range"
@@ -357,7 +357,7 @@ export default function AudioPlayer({
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.9 }}
             onClick={onPrevious}
-            className="p-3 rounded-full bg-white/5 hover:bg-white/10 text-white/60 hover:text-white transition-all"
+            className="p-3 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-500 hover:text-gray-700 transition-all"
           >
             <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
               <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z" />
@@ -400,7 +400,7 @@ export default function AudioPlayer({
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.9 }}
             onClick={onNext}
-            className="p-3 rounded-full bg-white/5 hover:bg-white/10 text-white/60 hover:text-white transition-all"
+            className="p-3 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-500 hover:text-gray-700 transition-all"
           >
             <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
               <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z" />

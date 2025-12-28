@@ -1,20 +1,39 @@
 # 🎵 AI DJ: Real-Time Mood-Adaptive Music Streaming
 
-A next-generation AI-powered music streaming system that adapts playlists in real-time based on user physiological signals, behavior patterns, and contextual data.
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Confluent](https://img.shields.io/badge/Confluent-Kafka-blue)](https://www.confluent.io/)
+[![Google Cloud](https://img.shields.io/badge/Google%20Cloud-Gemini%20AI-red)](https://cloud.google.com/)
+
+> **Confluent + Google Cloud Hackathon Submission**
+> 
+> Unleashing the power of AI on data in motion! A next-generation music streaming application that uses real-time biometric data streams, processes them with Google Gemini AI, and delivers dynamic mood-adaptive playlists.
 
 ![AI DJ Dashboard](https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=800)
 
+## 🎯 Challenge: Confluent
+
+**"Build a next-generation AI application using Confluent and Google Cloud. Apply advanced AI/ML models to any real-time data stream to generate predictions, create dynamic experiences, or solve a compelling problem in a novel way."**
+
+### Our Solution
+
+AI DJ streams real-time physiological signals (heart rate, HRV, activity) through **Confluent Kafka**, processes them with **Google Gemini Pro** for mood inference, and dynamically adapts music playlists - all in under 1 second.
+
+---
+
 ## ✨ Features
 
-- **🫀 Biometric Integration** - Real-time heart rate and HRV monitoring that influences music selection
-- **🎭 AI Mood Detection** - Powered by Google Gemini for intelligent mood inference
-- **🎵 Smart Recommendations** - BPM, energy, and valence matching for perfect track selection
-- **🔄 Smooth Transitions** - Gradual playlist changes, no jarring track switches
-- **🎮 Interactive Demo** - Simulate different activities and see music adapt instantly
-- **📍 Location Context** - Different vibes for gym, office, home, and more
-- **❤️ Feedback Loop** - Like/dislike tracks to personalize recommendations
-- **🎧 Audio Playback** - Built-in audio player with visualizer
-- **📊 Live Dashboard** - Beautiful real-time visualization of your mood and music
+| Feature | Description |
+|---------|-------------|
+| 🫀 **Real-Time Biometrics** | Stream heart rate & HRV data through Kafka |
+| 🧠 **AI Mood Detection** | Gemini Pro analyzes signals for mood inference |
+| 🎵 **Dynamic Playlists** | Music adapts instantly to your emotional state |
+| 📍 **Location Context** | Different vibes for gym, office, home |
+| 🎉 **Party Mode** | Fun visual effects for celebrations |
+| 🤖 **AI DJ Assistant** | Chat with the DJ about music choices |
+| ⌨️ **Keyboard Shortcuts** | Quick controls for power users |
+| 📊 **Session Stats** | Track your listening patterns |
+
+---
 
 ## 🏗️ Architecture
 
@@ -37,255 +56,200 @@ A next-generation AI-powered music streaming system that adapts playlists in rea
                   │                │                    │
                   ▼                ▼                    ▼
         ┌─────────────────────────────────────────────────────────────┐
-        │              MOOD INFERENCE ENGINE (Google Cloud AI)         │
-        │  ┌───────────────────────────────────────────────────────┐  │
-        │  │  Gemini Pro / Vertex AI                               │  │
-        │  │  • Multi-signal fusion                                │  │
-        │  │  • Mood classification (Energetic/Calm/Sad/Happy)     │  │
-        │  │  • Energy level prediction                            │  │
-        │  │  • Context-aware recommendations                      │  │
-        │  └───────────────────────────────────────────────────────┘  │
+        │              MOOD INFERENCE ENGINE (Google Gemini Pro)       │
+        │  • Multi-signal fusion from streaming data                  │
+        │  • Real-time mood classification                            │
+        │  • Energy & valence prediction                              │
+        │  • Context-aware BPM recommendations                        │
         └─────────────────────────────────────────────────────────────┘
                                     │
                                     ▼
         ┌─────────────────────────────────────────────────────────────┐
         │              MUSIC RECOMMENDATION ENGINE                     │
         │  • Mood-to-audio-features mapping                           │
-        │  • BPM, Energy, Valence, Danceability matching              │
-        │  • Smooth transition generation                             │
-        │  • Playlist reordering in real-time                         │
-        │  • Spotify API integration (optional)                       │
+        │  • BPM, Energy, Valence matching                            │
+        │  • Smooth playlist transitions                              │
+        │  • Spotify API integration                                  │
         └─────────────────────────────────────────────────────────────┘
                                     │
                                     ▼
         ┌─────────────────────────────────────────────────────────────┐
-        │              REAL-TIME DASHBOARD                             │
+        │              REAL-TIME DASHBOARD (React + WebSocket)         │
         │  📊 Live biometrics   │  🎭 Current mood   │  🎵 Now playing │
-        │  📈 Mood timeline     │  💓 Heart rate     │  🎚️ BPM sync    │
-        │  🎧 Audio player      │  ❤️ Like/Dislike   │  📍 Location    │
+        │  📈 Mood timeline     │  💓 Heart rate     │  🤖 AI DJ Chat  │
         └─────────────────────────────────────────────────────────────┘
 ```
 
+---
+
 ## 🚀 Quick Start
 
-### One-Command Start
-
-```bash
-# Start everything (Docker + Backend + Frontend)
-./run.sh start
-```
-
-That's it! The dashboard will be available at **http://localhost:5173**
-
-### Manual Setup
-
-#### Prerequisites
+### Prerequisites
 
 - Python 3.9+
 - Node.js 18+
-- Docker & Docker Compose
-- (Optional) Google Cloud account with Gemini API key
-- (Optional) Spotify Developer account
+- Docker & Docker Compose (for Kafka)
+- Google Gemini API Key ([Get one here](https://makersuite.google.com/app/apikey))
+- Spotify Developer Account (optional, for real tracks)
 
-#### 1. Clone and Configure
+### 1. Clone & Configure
 
 ```bash
+git clone https://github.com/YOUR_USERNAME/ai-dj-streaming.git
+cd ai-dj-streaming
+
 # Copy environment template
 cp env.template .env
 
-# Edit .env with your API keys (optional but recommended)
-# - GEMINI_API_KEY: For AI mood inference
-# - SPOTIFY_CLIENT_ID/SECRET: For real track data
+# Add your API keys to .env
+# GEMINI_API_KEY=your_key_here
+# SPOTIFY_CLIENT_ID=your_id (optional)
+# SPOTIFY_CLIENT_SECRET=your_secret (optional)
 ```
 
-#### 2. Start Services
+### 2. Install Dependencies
 
 ```bash
-# Option 1: All-in-one
-./run.sh start
+# Python backend
+python -m venv venv
+source venv/bin/activate  # or `venv\Scripts\activate` on Windows
+pip install -r requirements.txt
 
-# Option 2: Step by step
-./run.sh docker     # Start Kafka & Redis
-./run.sh api        # Start backend (in new terminal)
-./run.sh frontend   # Start frontend (in new terminal)
+# React frontend
+cd frontend && npm install && cd ..
 ```
 
-#### 3. Access the Dashboard
+### 3. Start Kafka (Confluent)
 
-- **Dashboard**: http://localhost:5173
-- **API Docs**: http://localhost:8000/docs
-- **Kafka UI**: http://localhost:8080
+```bash
+docker-compose up -d
+```
 
-## 🎮 Usage Guide
+### 4. Run the Application
 
-### Simulate Activities
+```bash
+# Terminal 1: Backend
+cd backend && ../venv/bin/python -m api.main
 
-1. Click different **Activity buttons** (Workout, Resting, Stressed, etc.)
-2. Watch the heart rate change automatically
-3. See the mood update in real-time
-4. Notice the playlist adapt to your new state
+# Terminal 2: Frontend
+cd frontend && npm run dev
+```
 
-### Manual Heart Rate Control
+### 5. Open the Dashboard
 
-1. Toggle to **Manual Mode** in the Biometrics panel
-2. Drag the slider to simulate different heart rates
-3. Higher HR = More energetic music
+🌐 **http://localhost:3000**
 
-### Location Context
+---
 
-1. Select your current location (Home, Gym, Office, etc.)
-2. Location influences music recommendations
-3. Gym = High energy, Home = Relaxed vibes
+## 🎮 How to Demo
 
-### Track Feedback
+### 1. Simulate Activities
+Click activity buttons (Workout, Walking, Resting) and watch:
+- Heart rate changes automatically
+- Mood updates in real-time
+- Playlist adapts to your state
 
-1. Use **👍 Like** to improve future recommendations
-2. Use **👎 Dislike** to skip and never play again
-3. The AI learns from your preferences
+### 2. Quick Mood Override
+Select a mood directly to see instant playlist changes.
 
-## 📊 Metrics & Signals
+### 3. Party Mode 🎉
+Press `P` or click the Party button for festive effects!
 
-| Signal | Description | Impact on Music |
-|--------|-------------|-----------------|
-| Heart Rate | BPM from wearable | Matches track BPM |
-| HRV | Heart rate variability | Stress detection |
-| Skip Rate | Songs skipped | Dissatisfaction signal |
-| Volume Changes | User adjusting volume | Energy level hint |
-| Time of Day | Morning/Evening | Energy appropriateness |
-| Location | Gym/Home/Commute | Activity-based selection |
-| Likes/Dislikes | User feedback | Personalization |
+### 4. AI DJ Chat
+Click the 🤖 button to see why the AI picked each song.
 
-## 🔧 API Endpoints
+### 5. Keyboard Shortcuts
+- `Space` - Play/Pause
+- `→` - Next track
+- `←` - Previous track
+- `P` - Party mode
+- `?` - Show shortcuts
 
-### REST API
+---
 
-| Endpoint | Method | Description |
-|----------|--------|-------------|
-| `/health` | GET | Health check |
-| `/mood` | GET | Current mood state |
-| `/playlist` | GET | Current playlist |
-| `/biometric` | POST | Submit biometric data |
-| `/activity` | POST | Set activity |
-| `/location` | POST | Set location |
-| `/playback/play` | POST | Resume playback |
-| `/playback/pause` | POST | Pause playback |
-| `/playback/next` | POST | Skip to next |
-| `/playback/previous` | POST | Go to previous |
-| `/track/feedback` | POST | Like/dislike track |
+## 🔑 API Keys Setup
 
-### WebSocket
+### Google Gemini (Required for AI features)
 
-Connect to `ws://localhost:8000/ws` for real-time updates.
+1. Go to [Google AI Studio](https://makersuite.google.com/app/apikey)
+2. Create an API key
+3. Add to `.env`: `GEMINI_API_KEY=your_key`
 
-## 🔑 Optional Integrations
-
-### Spotify API (Recommended)
-
-Get real album art and audio previews:
+### Spotify (Optional, for real tracks)
 
 1. Go to [Spotify Developer Dashboard](https://developer.spotify.com/dashboard)
 2. Create an app
-3. Add credentials to `.env`:
+3. Add to `.env`:
    ```
-   SPOTIFY_CLIENT_ID=your_client_id
-   SPOTIFY_CLIENT_SECRET=your_client_secret
+   SPOTIFY_CLIENT_ID=your_id
+   SPOTIFY_CLIENT_SECRET=your_secret
    ```
 
-### Google Gemini AI
+---
 
-Enable AI-powered mood inference:
+## 📊 Tech Stack
 
-1. Get API key from [Google AI Studio](https://makersuite.google.com/app/apikey)
-2. Add to `.env`:
-   ```
-   GEMINI_API_KEY=your_api_key
-   ```
+| Layer | Technology |
+|-------|------------|
+| **Data Streaming** | Apache Kafka (Confluent) |
+| **AI/ML** | Google Gemini Pro |
+| **Backend** | FastAPI + Python |
+| **Frontend** | React + TypeScript + Tailwind |
+| **Real-time** | WebSockets |
+| **Music Data** | Spotify Web API |
+| **Visualization** | Framer Motion + Recharts |
+
+---
 
 ## 📁 Project Structure
 
 ```
 ai-dj-streaming/
 ├── backend/
-│   ├── api/
-│   │   └── main.py          # FastAPI server & WebSocket
-│   ├── producers/           # Kafka data producers
-│   │   ├── biometric_producer.py
-│   │   ├── location_producer.py
-│   │   └── behavior_producer.py
-│   ├── consumers/           # Kafka consumers
-│   │   └── mood_consumer.py
-│   ├── services/
-│   │   ├── mood_engine.py       # AI mood inference
-│   │   ├── music_recommender.py # Track recommendations
-│   │   └── spotify_service.py   # Spotify API integration
-│   └── config.py
+│   ├── api/main.py              # FastAPI server & WebSocket
+│   ├── producers/               # Kafka data producers
+│   ├── consumers/               # Kafka consumers
+│   └── services/
+│       ├── mood_engine.py       # Gemini AI integration
+│       ├── music_recommender.py # Track recommendations
+│       └── spotify_service.py   # Spotify API
 ├── frontend/
-│   ├── src/
-│   │   ├── components/
-│   │   │   ├── AudioPlayer.tsx     # Audio playback + visualizer
-│   │   │   ├── HeartRateMonitor.tsx
-│   │   │   ├── MoodDisplay.tsx
-│   │   │   ├── NowPlaying.tsx
-│   │   │   ├── Playlist.tsx
-│   │   │   ├── ActivityControl.tsx
-│   │   │   ├── LocationControl.tsx
-│   │   │   └── MoodTimeline.tsx
-│   │   ├── hooks/
-│   │   │   └── useWebSocket.ts
-│   │   └── App.tsx
-│   └── package.json
-├── docker-compose.yml       # Kafka, Zookeeper, Redis
-├── run.sh                   # One-command startup
-├── env.template             # Environment configuration
-└── requirements.txt
+│   └── src/
+│       ├── components/
+│       │   ├── AudioPlayer.tsx
+│       │   ├── DJAssistant.tsx      # AI chat
+│       │   ├── PartyMode.tsx        # Fun effects
+│       │   ├── QuickMoodSelector.tsx
+│       │   ├── KeyboardShortcuts.tsx
+│       │   ├── ListeningStats.tsx
+│       │   └── ... (10+ components)
+│       └── App.tsx
+├── docker-compose.yml           # Kafka setup
+├── LICENSE                      # MIT License
+└── README.md
 ```
-
-## 🛠️ Development
-
-### Run Individual Components
-
-```bash
-# Backend only
-./run.sh api
-
-# Frontend only
-./run.sh frontend
-
-# Docker services only
-./run.sh docker
-
-# Stop everything
-./run.sh stop
-```
-
-### Install Dependencies Only
-
-```bash
-./run.sh install
-```
-
-## 🎯 Demo Tips
-
-1. **Live Heart Rate**: Use the slider to simulate dramatic heart rate changes
-2. **Before/After**: Show playlist change when switching from "Resting" to "Workout"
-3. **Mood Timeline**: Watch the graph update as mood changes
-4. **AI Explanations**: Read the reasoning in the mood panel
-5. **Audio Visualizer**: See the frequency bars respond to music
-
-## 🏆 Built For
-
-**Confluent + Google Cloud Hackathon**
-
-Demonstrating real-time streaming with:
-- Apache Kafka for event streaming
-- Google Gemini for AI inference
-- React for beautiful visualization
-- WebSockets for live updates
-
-## 📄 License
-
-MIT License - Built with 💜
 
 ---
 
-**Made with ❤️ by AI DJ Team**
+## 🏆 Hackathon Submission
+
+**Challenge:** Confluent + Google Cloud
+
+**What we built:** A real-time AI music streaming application that:
+
+1. **Streams** biometric data through Confluent Kafka
+2. **Processes** signals with Google Gemini Pro for mood inference
+3. **Generates** dynamic, mood-adaptive playlists in real-time
+4. **Delivers** a beautiful, interactive dashboard experience
+
+**Real-world problem solved:** Music apps don't adapt to how you actually feel. We solve this by using real-time physiological data to create truly personalized listening experiences.
+
+---
+
+## 📄 License
+
+MIT License - See [LICENSE](LICENSE) file
+
+---
+
+**Made with ❤️ for the Confluent + Google Cloud Hackathon**

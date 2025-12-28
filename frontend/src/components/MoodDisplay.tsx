@@ -112,7 +112,7 @@ export default function MoodDisplay({ mood }: Props) {
       
       <div className="relative z-10">
         <div className="flex items-center justify-between mb-6">
-          <h3 className="font-display text-lg font-semibold text-white">Current Mood</h3>
+          <h3 className="font-display text-lg font-semibold text-gray-900">Current Mood</h3>
           <span className="chip chip-neutral text-xs">
             {(mood.confidence * 100).toFixed(0)}% confident
           </span>
@@ -156,11 +156,11 @@ export default function MoodDisplay({ mood }: Props) {
             >
               {mood.primary_mood}
             </motion.h4>
-            <p className="text-white/50 text-sm leading-relaxed line-clamp-2">
+            <p className="text-gray-600 text-sm leading-relaxed line-clamp-2">
               {mood.reasoning}
             </p>
             <div className="flex items-center gap-2 mt-3">
-              <span className="text-xs px-2 py-1 rounded-lg bg-white/5 text-white/60 font-mono">
+              <span className="text-xs px-2 py-1 rounded-lg bg-gray-100 text-gray-600 font-mono">
                 🎵 {mood.recommended_bpm_range[0]}-{mood.recommended_bpm_range[1]} BPM
               </span>
             </div>
@@ -170,9 +170,9 @@ export default function MoodDisplay({ mood }: Props) {
         {/* Mood Metrics */}
         <div className="grid grid-cols-3 gap-4">
           {/* Energy */}
-          <div className="bg-white/5 rounded-2xl p-4">
+          <div className="bg-gray-50 rounded-2xl p-4">
             <div className="flex items-center justify-between mb-3">
-              <span className="text-xs text-white/40 uppercase tracking-wide">Energy</span>
+              <span className="text-xs text-gray-500 uppercase tracking-wide">Energy</span>
               <span className="font-display font-bold text-ember">
                 {(mood.energy_level * 100).toFixed(0)}%
               </span>
@@ -188,9 +188,9 @@ export default function MoodDisplay({ mood }: Props) {
           </div>
           
           {/* Positivity */}
-          <div className="bg-white/5 rounded-2xl p-4">
+          <div className="bg-gray-50 rounded-2xl p-4">
             <div className="flex items-center justify-between mb-3">
-              <span className="text-xs text-white/40 uppercase tracking-wide">Positivity</span>
+              <span className="text-xs text-gray-500 uppercase tracking-wide">Positivity</span>
               <span className="font-display font-bold text-success">
                 {(mood.valence * 100).toFixed(0)}%
               </span>
@@ -206,9 +206,9 @@ export default function MoodDisplay({ mood }: Props) {
           </div>
           
           {/* Arousal */}
-          <div className="bg-white/5 rounded-2xl p-4">
+          <div className="bg-gray-50 rounded-2xl p-4">
             <div className="flex items-center justify-between mb-3">
-              <span className="text-xs text-white/40 uppercase tracking-wide">Arousal</span>
+              <span className="text-xs text-gray-500 uppercase tracking-wide">Arousal</span>
               <span className="font-display font-bold text-violet">
                 {(mood.arousal * 100).toFixed(0)}%
               </span>

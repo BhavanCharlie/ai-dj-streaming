@@ -287,6 +287,11 @@ Respond only with the JSON, no additional text."""
     def get_current_mood(self) -> Optional[MoodState]:
         """Get the last computed mood state"""
         return self.last_mood
+    
+    def set_current_mood(self, mood: MoodState):
+        """Manually set the current mood (for user override)"""
+        self.last_mood = mood
+        self.last_update = datetime.utcnow()
 
 
 # Singleton instance

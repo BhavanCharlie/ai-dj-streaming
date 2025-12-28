@@ -10,18 +10,18 @@ interface Props {
 }
 
 const zoneConfig = {
-  rest: { label: 'Resting', color: 'from-cyan-500 to-blue-500', textColor: 'text-cyan-400', range: [0, 90] },
-  light: { label: 'Light', color: 'from-green-500 to-emerald-500', textColor: 'text-green-400', range: [90, 110] },
-  moderate: { label: 'Moderate', color: 'from-yellow-500 to-amber-500', textColor: 'text-yellow-400', range: [110, 130] },
-  hard: { label: 'Hard', color: 'from-orange-500 to-red-500', textColor: 'text-orange-400', range: [130, 150] },
-  max: { label: 'Maximum', color: 'from-red-500 to-rose-600', textColor: 'text-red-400', range: [150, 200] },
+  rest: { label: 'Resting', color: 'from-cyan-500 to-blue-500', textColor: 'text-cyan-400', range: [0, 75] },
+  light: { label: 'Light', color: 'from-green-500 to-emerald-500', textColor: 'text-green-400', range: [75, 95] },
+  moderate: { label: 'Moderate', color: 'from-yellow-500 to-amber-500', textColor: 'text-yellow-400', range: [95, 120] },
+  hard: { label: 'Hard', color: 'from-orange-500 to-red-500', textColor: 'text-orange-400', range: [120, 145] },
+  max: { label: 'Maximum', color: 'from-red-500 to-rose-600', textColor: 'text-red-400', range: [145, 200] },
 };
 
 function getZone(hr: number) {
-  if (hr >= 150) return 'max';
-  if (hr >= 130) return 'hard';
-  if (hr >= 110) return 'moderate';
-  if (hr >= 90) return 'light';
+  if (hr >= 145) return 'max';
+  if (hr >= 120) return 'hard';
+  if (hr >= 95) return 'moderate';
+  if (hr >= 75) return 'light';
   return 'rest';
 }
 
@@ -48,15 +48,15 @@ export default function HeartRateMonitor({ heartRate, hrv, activity, onHeartRate
       
       <div className="relative z-10">
         <div className="flex items-center justify-between mb-6">
-          <h3 className="font-display text-lg font-semibold text-white">Biometrics</h3>
+          <h3 className="font-display text-lg font-semibold text-gray-900">Biometrics</h3>
           <motion.button
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             onClick={() => setIsManualMode(!isManualMode)}
             className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
               isManualMode 
-                ? 'bg-ember text-white shadow-glow-ember' 
-                : 'bg-white/5 text-white/50 hover:bg-white/10'
+                ? 'bg-ember text-white shadow-lg' 
+                : 'bg-gray-100 text-gray-500 hover:bg-gray-200'
             }`}
           >
             {isManualMode ? '● Manual' : 'Auto'}
@@ -88,11 +88,11 @@ export default function HeartRateMonitor({ heartRate, hrv, activity, onHeartRate
               key={heartRate}
               initial={{ scale: 1.1, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              className="font-display text-6xl font-bold text-white leading-none"
+              className="font-display text-6xl font-bold text-gray-900 leading-none"
             >
               {heartRate}
             </motion.div>
-            <div className="text-white/40 text-sm uppercase tracking-wider mt-1">BPM</div>
+            <div className="text-gray-500 text-sm uppercase tracking-wider mt-1">BPM</div>
           </div>
         </div>
         
@@ -132,12 +132,12 @@ export default function HeartRateMonitor({ heartRate, hrv, activity, onHeartRate
         
         {/* Stats Grid */}
         <div className="grid grid-cols-2 gap-3 mb-4">
-          <div className="bg-white/5 rounded-xl p-4">
-            <div className="text-xs text-white/40 uppercase tracking-wide mb-1">HRV</div>
+          <div className="bg-gray-50 rounded-xl p-4">
+            <div className="text-xs text-gray-500 uppercase tracking-wide mb-1">HRV</div>
             <div className="font-display text-2xl font-bold text-info">{hrv.toFixed(0)}<span className="text-sm font-normal ml-1">ms</span></div>
           </div>
-          <div className="bg-white/5 rounded-xl p-4">
-            <div className="text-xs text-white/40 uppercase tracking-wide mb-1">Activity</div>
+          <div className="bg-gray-50 rounded-xl p-4">
+            <div className="text-xs text-gray-500 uppercase tracking-wide mb-1">Activity</div>
             <div className="font-display text-lg font-semibold text-ember capitalize truncate">{activity}</div>
           </div>
         </div>
@@ -148,14 +148,14 @@ export default function HeartRateMonitor({ heartRate, hrv, activity, onHeartRate
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="pt-4 border-t border-white/10"
-          >
-            <div className="flex items-center justify-between mb-3">
-              <label className="text-xs text-white/40 uppercase tracking-wide">
-                Simulate Heart Rate
-              </label>
-              <span className="font-mono text-sm text-ember">{heartRate} BPM</span>
-            </div>
+          className="pt-4 border-t border-gray-200"
+        >
+          <div className="flex items-center justify-between mb-3">
+            <label className="text-xs text-gray-500 uppercase tracking-wide">
+              Simulate Heart Rate
+            </label>
+            <span className="font-mono text-sm text-ember">{heartRate} BPM</span>
+          </div>
             
             <div className="relative">
               <div className="absolute inset-0 h-2 mt-[7px] rounded-full overflow-hidden">
@@ -175,7 +175,7 @@ export default function HeartRateMonitor({ heartRate, hrv, activity, onHeartRate
               />
             </div>
             
-            <div className="flex justify-between text-xs text-white/30 mt-2">
+            <div className="flex justify-between text-xs text-gray-400 mt-2">
               <span>50 Rest</span>
               <span>180 Max</span>
             </div>
