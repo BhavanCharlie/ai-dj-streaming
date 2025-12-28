@@ -7,17 +7,12 @@
 [![React](https://img.shields.io/badge/React-18+-61dafb)](https://reactjs.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.100+-009688)](https://fastapi.tiangolo.com/)
 
-> **Confluent + Google Cloud Hackathon Submission**
-> 
 > Unleashing the power of AI on data in motion! A next-generation music streaming application that uses real-time biometric data streams, processes them with Google Gemini AI, and delivers dynamic mood-adaptive playlists.
 
 ![AI DJ Dashboard](https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=800)
 
-## 🎯 Challenge: Confluent
 
-**"Build a next-generation AI application using Confluent and Google Cloud. Apply advanced AI/ML models to any real-time data stream to generate predictions, create dynamic experiences, or solve a compelling problem in a novel way."**
-
-### Our Solution
+**"A next-generation AI application using Confluent and Google Cloud. With advanced AI/ML models to stream real-time data to generate predictions, create dynamic experiences, and to solve a compelling problem in a novel way."**
 
 AI DJ streams real-time physiological signals (heart rate, HRV, activity) through **Confluent Kafka**, processes them with **Google Gemini Pro** for mood inference, and dynamically adapts music playlists - all in under 1 second.
 
@@ -564,8 +559,6 @@ VITE_DEBUG=true npm run dev
 
 ---
 
-## 🎮 Demo Guide
-
 ### 1. Simulate Activities
 Click activity buttons and observe:
 - Heart rate changes automatically
@@ -606,10 +599,6 @@ Click the 🤖 button to see why the AI picked each song.
 | **Container** | Docker + Docker Compose |
 
 ---
-
-## 🏆 Hackathon Submission
-
-**Challenge:** Confluent + Google Cloud
 
 **What we built:** A real-time AI music streaming application that:
 
