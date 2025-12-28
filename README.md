@@ -251,5 +251,3 @@ ai-dj-streaming/
 MIT License - See [LICENSE](LICENSE) file
 
 ---
-
-**Made with ❤️ for the Confluent + Google Cloud Hackathon**
