@@ -20,12 +20,12 @@ export default function LocationControl({ currentLocation, onLocationChange }: P
   return (
     <div className="glass rounded-3xl p-6 gradient-border">
       <div className="flex items-center justify-between mb-4">
-        <h3 className="font-display text-lg font-semibold text-white">
+        <h3 className="font-display text-lg font-semibold text-gray-900">
           Location
         </h3>
         <div className="flex items-center gap-2">
-          <div className="w-2 h-2 bg-success rounded-full animate-pulse" />
-          <span className="text-xs text-success">Active</span>
+          <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
+          <span className="text-xs text-green-600">Active</span>
         </div>
       </div>
       
@@ -46,8 +46,8 @@ export default function LocationControl({ currentLocation, onLocationChange }: P
               className={`
                 relative p-3 rounded-xl text-center transition-all duration-300
                 ${isActive 
-                  ? 'bg-white/15 ring-2 ring-white/20 shadow-depth' 
-                  : 'bg-white/5 hover:bg-white/10'
+                  ? 'bg-violet/10 ring-2 ring-violet/30 shadow-md' 
+                  : 'bg-gray-50 hover:bg-gray-100 border border-gray-200'
                 }
               `}
             >
@@ -58,7 +58,7 @@ export default function LocationControl({ currentLocation, onLocationChange }: P
               >
                 {location.emoji}
               </motion.span>
-              <span className={`text-xs font-medium block ${isActive ? location.color : 'text-white/50'}`}>
+              <span className={`text-xs font-medium block ${isActive ? location.color : 'text-gray-500'}`}>
                 {location.label}
               </span>
               
@@ -79,17 +79,17 @@ export default function LocationControl({ currentLocation, onLocationChange }: P
         key={currentLocation}
         initial={{ opacity: 0, y: 5 }}
         animate={{ opacity: 1, y: 0 }}
-        className="p-4 bg-gradient-to-r from-white/5 to-transparent rounded-xl border border-white/5"
+        className="p-4 bg-gray-50 rounded-xl border border-gray-200"
       >
         <div className="flex items-center gap-3">
-          <div className="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center">
+          <div className="w-12 h-12 rounded-xl bg-white shadow-sm flex items-center justify-center">
             <span className="text-2xl">{currentLoc.emoji}</span>
           </div>
           <div className="flex-1">
             <div className={`font-display font-semibold ${currentLoc.color}`}>
               {currentLoc.label}
             </div>
-            <div className="text-xs text-white/40">
+            <div className="text-xs text-gray-500">
               {currentLoc.description}
             </div>
           </div>

@@ -168,7 +168,7 @@ export default function NowPlaying({ track, mood, isPlaying = false }: Props) {
           <motion.p
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-white/50 text-sm uppercase tracking-widest font-display mb-2"
+            className="text-gray-500 text-sm uppercase tracking-widest font-display mb-2"
           >
             Now Playing
           </motion.p>
@@ -177,7 +177,7 @@ export default function NowPlaying({ track, mood, isPlaying = false }: Props) {
             key={`title-${track.id}`}
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="font-display text-3xl lg:text-4xl font-bold text-white mb-2 leading-tight"
+            className="font-display text-3xl lg:text-4xl font-bold text-gray-900 mb-2 leading-tight"
           >
             {track.name}
           </motion.h2>
@@ -187,7 +187,7 @@ export default function NowPlaying({ track, mood, isPlaying = false }: Props) {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="text-xl text-white/60 mb-6"
+            className="text-xl text-gray-600 mb-6"
           >
             {track.artist}
           </motion.p>
@@ -226,8 +226,8 @@ export default function NowPlaying({ track, mood, isPlaying = false }: Props) {
               className="mt-6"
             >
               <div className="flex items-center gap-3">
-                <span className="text-xs text-white/40 uppercase tracking-wide">Mood Match</span>
-                <div className="flex-1 h-2 bg-white/10 rounded-full overflow-hidden">
+                <span className="text-xs text-gray-500 uppercase tracking-wide">Mood Match</span>
+                <div className="flex-1 h-2 bg-gray-200 rounded-full overflow-hidden">
                   <motion.div
                     initial={{ width: 0 }}
                     animate={{ width: `${moodMatch}%` }}

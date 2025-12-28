@@ -18,10 +18,10 @@ export default function ActivityControl({ currentActivity, onActivityChange }: P
   return (
     <div className="glass rounded-3xl p-6 gradient-border">
       <div className="flex items-center justify-between mb-4">
-        <h3 className="font-display text-lg font-semibold text-white">
+        <h3 className="font-display text-lg font-semibold text-gray-900">
           Activity
         </h3>
-        <span className="text-xs text-white/30 uppercase tracking-wide">Live</span>
+        <span className="text-xs text-gray-400 uppercase tracking-wide">Live</span>
       </div>
       
       <div className="grid grid-cols-2 gap-3">
@@ -40,8 +40,8 @@ export default function ActivityControl({ currentActivity, onActivityChange }: P
               className={`
                 relative p-4 rounded-2xl text-center transition-all duration-300 overflow-hidden
                 ${isActive 
-                  ? `bg-gradient-to-br ${activity.activeGradient} shadow-depth-lg ring-2 ${activity.ring}` 
-                  : `bg-gradient-to-br ${activity.gradient} hover:bg-white/10`
+                  ? `bg-gradient-to-br ${activity.activeGradient} shadow-lg ring-2 ${activity.ring}` 
+                  : `bg-gray-50 hover:bg-gray-100 border border-gray-200`
                 }
               `}
             >
@@ -62,7 +62,7 @@ export default function ActivityControl({ currentActivity, onActivityChange }: P
                 >
                   {activity.emoji}
                 </motion.span>
-                <span className={`text-sm font-display font-medium ${isActive ? 'text-white' : 'text-white/60'}`}>
+                <span className={`text-sm font-display font-medium ${isActive ? 'text-white' : 'text-gray-600'}`}>
                   {activity.label}
                 </span>
               </div>
@@ -81,14 +81,14 @@ export default function ActivityControl({ currentActivity, onActivityChange }: P
       </div>
       
       {/* Quick Scenarios */}
-      <div className="mt-5 pt-4 border-t border-white/10">
-        <div className="text-xs text-white/30 uppercase tracking-wide mb-3">Quick Scenarios</div>
+      <div className="mt-5 pt-4 border-t border-gray-200">
+        <div className="text-xs text-gray-400 uppercase tracking-wide mb-3">Quick Scenarios</div>
         <div className="grid grid-cols-2 gap-2">
           <motion.button
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             onClick={() => onActivityChange('workout')}
-            className="py-3 px-4 rounded-xl bg-gradient-to-r from-ember/15 to-rose/15 border border-ember/20 text-ember font-medium text-sm hover:from-ember/25 hover:to-rose/25 transition-all"
+            className="py-3 px-4 rounded-xl bg-orange-50 border border-orange-200 text-orange-600 font-medium text-sm hover:bg-orange-100 transition-all"
           >
             🏃 Gym Session
           </motion.button>
@@ -96,7 +96,7 @@ export default function ActivityControl({ currentActivity, onActivityChange }: P
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             onClick={() => onActivityChange('relaxed')}
-            className="py-3 px-4 rounded-xl bg-gradient-to-r from-cyan-500/15 to-blue-500/15 border border-cyan-500/20 text-info font-medium text-sm hover:from-cyan-500/25 hover:to-blue-500/25 transition-all"
+            className="py-3 px-4 rounded-xl bg-cyan-50 border border-cyan-200 text-cyan-600 font-medium text-sm hover:bg-cyan-100 transition-all"
           >
             🌙 Wind Down
           </motion.button>

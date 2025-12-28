@@ -48,6 +48,7 @@ class BiometricProducer:
             "stressed": (85, 110),
             "sleeping": (50, 65),
             "relaxed": (55, 70),
+            "focused": (70, 85),
         }
         
         min_hr, max_hr = activity_hr_ranges.get(self.current_activity, (70, 80))
@@ -97,18 +98,27 @@ class BiometricProducer:
     
     def set_activity(self, activity: str):
         """Manually set activity (for demo control)"""
-        valid_activities = ["resting", "walking", "workout", "stressed", "sleeping", "relaxed"]
+        valid_activities = ["resting", "walking", "workout", "stressed", "sleeping", "relaxed", "focused"]
         if activity in valid_activities:
             print(f"🎯 Activity set to: {activity}")
             self.current_activity = activity
             self.time_in_activity = 0
             
+            # Set base heart rate to middle of each activity's range
             if activity == "workout":
                 self.base_heart_rate = random.randint(130, 150)
-            elif activity in ["resting", "sleeping", "relaxed"]:
+            elif activity in ["resting", "sleeping"]:
                 self.base_heart_rate = random.randint(60, 70)
+            elif activity == "relaxed":
+                self.base_heart_rate = random.randint(58, 68)
+            elif activity == "walking":
+                self.base_heart_rate = random.randint(88, 98)
+            elif activity == "stressed":
+                self.base_heart_rate = random.randint(90, 105)
+            elif activity == "focused":
+                self.base_heart_rate = random.randint(72, 82)
             else:
-                self.base_heart_rate = random.randint(75, 90)
+                self.base_heart_rate = random.randint(70, 80)
     
     def produce_signal(self, biometric_data: Optional[dict] = None):
         """Produce a biometric signal to Kafka"""

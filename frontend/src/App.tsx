@@ -9,6 +9,11 @@ import MoodTimeline from './components/MoodTimeline';
 import AudioPlayer from './components/AudioPlayer';
 import LocationControl from './components/LocationControl';
 import AmbientBackground from './components/AmbientBackground';
+import DJAssistant from './components/DJAssistant';
+import QuickMoodSelector from './components/QuickMoodSelector';
+import PartyMode from './components/PartyMode';
+import KeyboardShortcuts from './components/KeyboardShortcuts';
+import ListeningStats from './components/ListeningStats';
 import { useWebSocket } from './hooks/useWebSocket';
 
 // Types
@@ -68,6 +73,8 @@ const API_BASE = 'http://localhost:8000';
 
 function App() {
   const [state, setState] = useState<AppState>(initialState);
+  const [partyMode, setPartyMode] = useState(false);
+  const [djAssistantOpen, setDjAssistantOpen] = useState(false);
   
   const handleMessage = useCallback((data: unknown) => {
     const message = data as Record<string, unknown>;
@@ -223,6 +230,36 @@ function App() {
     handleNext();
   }, [handleNext]);
 
+  const handleMoodSelect = useCallback((mood: string) => {
+    // Immediately update local state for responsive UI
+    setState(prev => ({
+      ...prev,
+      mood: prev.mood ? { ...prev.mood, primary_mood: mood } : {
+        primary_mood: mood,
+        energy_level: 0.5,
+        valence: 0.5,
+        arousal: 0.5,
+        confidence: 1.0,
+        reasoning: `User selected ${mood}`,
+        recommended_bpm_range: [80, 120] as [number, number],
+      },
+    }));
+    
+    // Then sync with backend
+    fetch(`${API_BASE}/mood`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ mood }),
+    })
+      .then(res => res.json())
+      .then(data => {
+        if (data.mood) {
+          setState(prev => ({ ...prev, mood: data.mood }));
+        }
+      })
+      .catch(console.error);
+  }, []);
+
   return (
     <div className="min-h-screen relative">
       {/* Ambient Background */}
@@ -286,15 +323,10 @@ function App() {
               </motion.div>
               
               <div>
-                <h1 
-                  className="font-display text-4xl lg:text-5xl font-bold text-gradient leading-none"
-                  style={{ 
-                    textShadow: '0 0 40px rgba(255, 255, 255, 0.15), 0 0 80px rgba(255, 107, 53, 0.2)' 
-                  }}
-                >
+                <h1 className="font-display text-4xl lg:text-5xl font-bold text-gradient leading-none">
                   AI DJ
                 </h1>
-                <p className="text-white/50 font-body text-sm mt-1">
+                <p className="text-gray-500 font-body text-sm mt-1">
                   Mood-Adaptive Music Streaming
                 </p>
               </div>
@@ -305,20 +337,20 @@ function App() {
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.3 }}
-              className={`flex items-center gap-3 px-5 py-2.5 rounded-2xl backdrop-blur-sm ${
+              className={`flex items-center gap-3 px-5 py-2.5 rounded-2xl ${
                 connected 
-                  ? 'bg-success/10 border border-success/30' 
-                  : 'bg-danger/10 border border-danger/30'
+                  ? 'bg-green-50 border border-green-200' 
+                  : 'bg-red-50 border border-red-200'
               }`}
             >
               <motion.div 
                 animate={{ scale: connected ? [1, 1.3, 1] : 1 }}
                 transition={{ duration: 1.5, repeat: Infinity }}
                 className={`w-2.5 h-2.5 rounded-full ${
-                  connected ? 'bg-success shadow-glow-success' : 'bg-danger'
+                  connected ? 'bg-green-500' : 'bg-red-500'
                 }`} 
               />
-              <span className={`text-sm font-medium ${connected ? 'text-success' : 'text-danger'}`}>
+              <span className={`text-sm font-medium ${connected ? 'text-green-700' : 'text-red-700'}`}>
                 {connected ? 'Live' : 'Connecting...'}
               </span>
             </motion.div>
@@ -350,6 +382,16 @@ function App() {
             <LocationControl
               currentLocation={state.currentLocation}
               onLocationChange={handleLocationChange}
+            />
+            
+            <QuickMoodSelector
+              currentMood={state.mood?.primary_mood}
+              onMoodSelect={handleMoodSelect}
+            />
+            
+            <ListeningStats
+              currentTrack={state.currentTrack}
+              moodHistory={state.moodHistory}
             />
           </motion.div>
 
@@ -406,23 +448,41 @@ function App() {
           transition={{ delay: 0.6 }}
           className="mt-12 text-center"
         >
-          <div className="inline-flex items-center gap-3 px-6 py-3 rounded-2xl bg-white/5 backdrop-blur-sm border border-white/5">
-            <span className="text-white/30 text-sm">Built with</span>
+          <div className="inline-flex items-center gap-3 px-6 py-3 rounded-2xl bg-white/80 backdrop-blur-sm border border-gray-200 shadow-sm">
+            <span className="text-gray-500 text-sm">Built with</span>
             <span className="text-lg">💜</span>
-            <span className="text-white/30 text-sm">for</span>
-            <span className="text-white/50 font-display text-sm">Confluent + Google Cloud</span>
+            <span className="text-gray-500 text-sm">for</span>
+            <span className="text-gray-700 font-display text-sm">Confluent + Google Cloud</span>
           </div>
-          <div className="mt-3 flex items-center justify-center gap-4 text-xs text-white/20">
+          <div className="mt-3 flex items-center justify-center gap-4 text-xs text-gray-400">
             <span>Kafka</span>
-            <span className="w-1 h-1 rounded-full bg-white/20" />
+            <span className="w-1 h-1 rounded-full bg-gray-300" />
             <span>Vertex AI</span>
-            <span className="w-1 h-1 rounded-full bg-white/20" />
+            <span className="w-1 h-1 rounded-full bg-gray-300" />
             <span>React</span>
-            <span className="w-1 h-1 rounded-full bg-white/20" />
+            <span className="w-1 h-1 rounded-full bg-gray-300" />
             <span>Spotify</span>
           </div>
         </motion.footer>
       </div>
+      
+      {/* Floating Components */}
+      <PartyMode isActive={partyMode} onToggle={() => setPartyMode(!partyMode)} />
+      
+      <DJAssistant 
+        mood={state.mood}
+        currentTrack={state.currentTrack}
+        isOpen={djAssistantOpen}
+        onToggle={() => setDjAssistantOpen(!djAssistantOpen)}
+      />
+      
+      <KeyboardShortcuts
+        isPlaying={state.isPlaying}
+        onPlayPause={handlePlayPause}
+        onNext={handleNext}
+        onPrevious={handlePrevious}
+        onPartyToggle={() => setPartyMode(!partyMode)}
+      />
     </div>
   );
 }

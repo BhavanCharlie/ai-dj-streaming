@@ -14,10 +14,10 @@ export default {
         'violet': '#8b5cf6',
         'indigo': '#4f46e5',
         
-        // Background colors
-        'midnight': '#0f0a1f',
-        'charcoal': '#1a1625',
-        'mist': '#e8e6f0',
+        // Background colors - white theme
+        'midnight': '#f8f9fc',
+        'charcoal': '#ffffff',
+        'mist': '#1a1a2e',
         
         // Semantic colors
         'success': '#10b981',
